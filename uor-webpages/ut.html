@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universal Terminal</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .sidebar {
+            width: 300px; /* Fixed width for the sidebar */
+            background-color: #1e1e2f;
+            color: white;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar h3 {
+            margin-bottom: 10px;
+        }
+
+        .app-list {
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+
+        .app-list button {
+            width: 100%;
+            padding: 10px;
+            background-color: #2e2e42;
+            border: none;
+            margin-bottom: 10px;
+            color: white;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .app-list button:hover {
+            background-color: #44445e;
+        }
+
+        .main {
+            flex-grow: 1;
+            background-color: white;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .runtime {
+            flex-grow: 1;
+            padding: 20px;
+            background-color: #eaeaea;
+        }
+
+        .runtime h1 {
+            margin: 0;
+        }
+
+        .cli {
+            display: flex;
+            flex-direction: column;
+            background-color: #333;
+            color: white;
+            padding: 10px;
+        }
+
+        .output {
+            padding: 10px;
+            background-color: #222;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            color: white;
+        }
+
+        .cli-input {
+            display: flex;
+            align-items: center;
+        }
+
+        .cli-input input {
+            flex-grow: 1;
+            padding: 10px;
+            background-color: #222;
+            border: none;
+            color: white;
+        }
+
+        .cli-input button {
+            padding: 10px;
+            background-color: #444;
+            border: none;
+            margin-left: 10px;
+            color: white;
+            cursor: pointer;
+        }
+
+        .cli-input button:hover {
+            background-color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div id="login" style="display: flex; justify-content: center; align-items: center; height: 100vh;">
+        <div>
+            <h1>Universal Terminal Login</h1>
+            <form onsubmit="handleLogin(event)">
+                <input type="text" id="username" placeholder="Username" required style="width: 100%; padding: 10px; margin-bottom: 10px;"><br>
+                <input type="password" id="password" placeholder="Password" required style="width: 100%; padding: 10px; margin-bottom: 10px;"><br>
+                <button type="submit" style="padding: 10px 20px;">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="terminal" class="container" style="display: none;">
+        <div class="sidebar">
+            <h3>User: <span id="current-user">Guest</span></h3>
+            <h3>Active App: <span id="active-app">None</span></h3>
+            <div class="app-list">
+                <button onclick="openApp('Kernel Scheme')">Kernel Scheme</button>
+                <button onclick="openApp('Application Schemes')">Application Schemes</button>
+                <button onclick="openApp('OS Scheme')">OS Scheme</button>
+            </div>
+        </div>
+        <div class="main">
+            <div id="runtime" class="runtime">
+                <h1>Welcome to the Universal Terminal</h1>
+                <p>The Universal Terminal is a smart terminal connected to the WWW mainframe. This mainframe has access to all data, services, and applications currently available on the internet. Select the application you desire or develop a new scheme of application and publish on the UOR Foundation GitHub Organization.</p>
+            </div>
+            <div class="cli">
+                <div id="cli-output" class="output">Your output is: </div>
+                <div class="cli-input">
+                    <input type="text" id="cli-input" placeholder="Enter command...">
+                    <button onclick="runCommand()">Run</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function handleLogin(event) {
+            event.preventDefault();
+            const username = document.getElementById('username').value;
+            document.getElementById('current-user').innerText = username || 'Guest';
+            document.getElementById('login').style.display = 'none';
+            document.getElementById('terminal').style.display = 'flex';
+        }
+
+        function openApp(appName) {
+            document.getElementById('active-app').innerText = appName;
+            const runtime = document.getElementById('runtime');
+            if (appName === 'Kernel Scheme') {
+                runtime.innerHTML = `<h1>${appName}</h1>
+                    <p>Low level structural source code reconfiguring WWW circuits.</p>
+                    <button onclick="closeApp()" style="margin-top: 20px; padding: 10px 20px;">Close Application</button>`;
+            } else if (appName === 'Application Schemes') {
+                runtime.innerHTML = `<h1>${appName}</h1>
+                    <p>Executes the application in the Universal Terminal runtime environment.</p>
+                    <button onclick="closeApp()" style="margin-top: 20px; padding: 10px 20px;">Close Application</button>`;
+            } else if (appName === 'OS Scheme') {
+                runtime.innerHTML = `<h1>${appName}</h1>
+                    <p>Manages user's sessions and preferences, hosted on the smart terminal (the local machine running the Universal Terminal), launches and terminates desired applications in the UT runtime environment.</p>
+                    <button onclick="closeApp()" style="margin-top: 20px; padding: 10px 20px;">Close Application</button>`;
+            }
+        }
+
+        function closeApp() {
+            document.getElementById('active-app').innerText = 'None';
+            const runtime = document.getElementById('runtime');
+            runtime.innerHTML = `<h1>Welcome to the Universal Terminal</h1>
+                <p>The Universal Terminal is a smart terminal connected to the WWW mainframe. This mainframe has access to all data, services, and applications currently available on the internet. Select the application you desire or develop a new scheme of application and publish on the UOR Foundation GitHub Organization.</p>`;
+        }
+
+        function runCommand() {
+            const input = document.getElementById('cli-input').value;
+            const output = document.getElementById('cli-output');
+            output.innerText = `Your output is: ${input}`;
+        }
+    </script>
+</body>
+</html>
+

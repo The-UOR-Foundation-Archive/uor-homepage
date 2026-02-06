@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ 
+    <title>UOR Co-ordination Webpage</title>
+    <style>
+        body {
+            font-family: "Courier New", monospace;
+            margin: 10px;
+            text-align: left;
+        }
+        h1 {
+            color: black;
+            padding-top: 0;
+            text-align: center;
+            font-size: 60px;
+        }
+        h2, h3 {
+            color: black;
+            padding-top: 0;
+            font-size: 40px;
+        }
+        p {
+            color: black;
+            padding-top: 0;
+            font-size: 30px;
+        }
+        nav a {
+            display: block;
+            margin: 5px 0;
+            text-decoration: none;
+            color: blue;
+            font-size: 30px;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        footer {
+            margin-top: 40px;
+            font-size: 16px;
+            margin-bottom: 100px;
+        }
+        #time-date-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            font-size: 20px;
+       }
+       #time {
+          text-align: left;
+        }
+        #date {
+          text-align: right;
+        }
+     </style>
+</head>
+
+<body>
+    <h1>UOR Co-ordination and Communication Page</h1>
+
+    <div id="time-date-container">
+        <div id="time"></div>
+        <div id="date"></div>
+    </div>
+
+    <script>
+       function updateTime() {
+           const now = new Date();
+           const time = "Troll Time: " + now.getUTCHours().toString().padStart(2, '0') + ':' +
+                    now.getUTCMinutes().toString().padStart(2, '0') + ':' +
+                    now.getUTCSeconds().toString().padStart(2, '0');
+           const date = now.toUTCString().split(' ').slice(0, 4).join(' ');
+
+           document.getElementById('date').innerText = date;
+           document.getElementById('time').innerText = time;
+       }
+
+       // Update time every second
+       setInterval(updateTime, 1000);
+
+       // Run once to show the initial time/date
+       updateTime();
+    </script>
+    
+    <h2>Greetings!</h2>
+
+    <p>This page is designed to co-ordinate core members in the affairs of UOR creation. Expect massive changes to this website as we develop the core team. We are literally building this spaceship as we fly it. If you care to contribute email the@uor.foundation and buckle in! We have plenty of seats available, but going quick!</p>
+
+    <p>Do NOT believe anything below. You don't know what you don't know.</p>
+    
+    <h2>Foundational Resources</h2>
+    <nav>
+        <a href="https://meet.google.com/dyy-fvxo-zey?authuser=0">- UOR Spontaneous Google Meet</a>
+        <a href="https://docs.google.com/presentation/d/1QlWIlLZSEe1P4V378zBjojSP31qmftm2hSDg4uOJ1hg/edit?usp=sharing">- UOR Concept</a>
+        <a href="https://calendar.google.com/calendar/u/0?cid=Y19kYTM0YmRmNWUxOTkzMjQ1MjhmY2RiNjg5YmU0NTZjOWVmY2U1MzlmZTEwZmViMzNjNDdkN2YyY2MyNGE0ZmRmQGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20">- UOR Council Calander</a>
+        <a href="https://drive.google.com/drive/folders/17DGUF1NwtplNFrb6IKD98Z2hFd8P10A-?usp=drive_link">- UOR WEEKLY Slides</a>
+        <a href="https://github.com/orgs/UOR-Foundation/repositories">- UOR Repositories</a>
+        <a href="https://docs.google.com/spreadsheets/d/1F8y2eopggJqbkNUNKNyyrYaG2JbaHYCvWJrCATFRAhE/edit?usp=sharing">- UOR GLOSSARY</a>
+    </nav>
+   
+    <h2>UOR Prototypes</h2>
+    <nav>
+        <a href="ut.html">- The Executive Desktop (Moose)</a>
+    </p>Federation, this is Moose. I have green lights across the board. Light this candle! Hold on, I gotta pee...</p>
+
+    </nav>
+    
+    <h2>Contribute</h2>
+    <nav>
+        <a href="https://docs.google.com/spreadsheets/d/1x9XFj9jVDRSnPAru_KQfNjC8_axPo-E9pEco-ttUBMQ/edit?usp=drive_link">- UOR Job List</a>
+    </nav>
+    
+    <h2>External links</h2>
+    <nav>
+        <a href="https://meet.google.com/">- Google Meets</a>
+        <a href="https://time.is/Troll_Time">- Troll Time</a>
+        <a href="https://html.spec.whatwg.org/dev/#toc-infrastructure" title="Originally, HTML was primarily designed as a language for semantically describing scientific documents.">- HTML5</a>
+    </nav>
+
+
+    <footer>
+        <div>
+            <a href="https://opensource.org/license/mit">© 2025 UOR Foundation</a>
+        </div>
+    </footer>
+
+<div style="font-family: 'Courier New', Courier, monospace; background-color: #000; color: #0f0; padding: 20px; white-space: pre-wrap; border: 2px solid #0f0; margin-top: 20px;">
+    OFFICIAL TRANSMISSION: MOOSE-to-FEDERATION  
+    TROLLTIME: 23:44:04 Mon, 10 Mar 2025  
+    MESSAGE: I have green lights across the board. Light this candle! Hold on, I gotta pee...
+</div>
+
+
+</body>
+</html>
