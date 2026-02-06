@@ -9,7 +9,7 @@ jobs:
 
     steps:
     - name: Checkout the repository
-      uses: actions/checkout@v3
+      uses: actions/checkout@v6
 
     - name: Generate PDF List
       run: |
